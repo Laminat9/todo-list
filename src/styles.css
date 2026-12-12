@@ -1,0 +1,420 @@
+.astryx-layout {
+  min-block-size: 100svh;
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+}
+
+.frame {
+  inline-size: min(var(--frame-width), calc(100% - var(--spacing-10) * 2));
+  margin-inline: auto;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  padding-block: var(--spacing-5);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.brand,
+.storage-status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin: 0;
+}
+
+.brand {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.brand-mark,
+.empty-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.brand-mark {
+  inline-size: var(--spacing-8);
+  block-size: var(--spacing-8);
+  border-radius: var(--radius-element);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.storage-status {
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.storage-status svg {
+  flex: none;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(var(--spacing-6), 6vw, 5rem);
+  padding-block: clamp(var(--spacing-8), 7.5vw, 6rem);
+}
+
+.overview h1 {
+  max-inline-size: 8ch;
+  margin: 0 0 var(--spacing-8);
+  font-size: var(--hero-size);
+  font-weight: 800;
+  line-height: 0.99;
+  letter-spacing: -0.06em;
+}
+
+.completion {
+  max-inline-size: 20rem;
+  padding: var(--spacing-4) var(--spacing-5);
+  border-radius: var(--radius-container);
+  background: var(--progress-surface);
+  color: var(--color-accent);
+}
+
+.completion-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
+.completion-header h2,
+.completion-count {
+  margin: 0;
+  font-weight: 800;
+}
+
+.completion-header h2 {
+  font-size: 0.875rem;
+}
+
+.completion-count {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+}
+
+.completion-count small {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: normal;
+}
+
+.completion progress {
+  display: block;
+  appearance: none;
+  inline-size: 100%;
+  block-size: var(--spacing-1-5);
+  margin-block-start: var(--spacing-3);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--progress-track);
+  color: var(--color-accent);
+}
+
+.completion progress::-webkit-progress-bar {
+  background: var(--progress-track);
+}
+
+.completion progress::-webkit-progress-value {
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.completion progress::-moz-progress-bar {
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.sheet {
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-page);
+  background: var(--sheet);
+  box-shadow: var(--quiet-shadow);
+}
+
+.entry {
+  padding: var(--spacing-6) var(--spacing-6) var(--spacing-5);
+}
+
+.entry > label {
+  display: block;
+  margin-block-end: var(--spacing-2);
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.entry-controls {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.entry input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--spacing-10);
+  padding-inline: var(--spacing-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  background: var(--field);
+  color: var(--color-text-primary);
+  font: inherit;
+}
+
+.entry input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+.sheet button {
+  border: 0;
+  border-radius: var(--radius-element);
+  cursor: pointer;
+  font: inherit;
+}
+
+.sheet button:focus-visible,
+.entry input:focus-visible,
+.check-wrap input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.sheet .add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-1-5);
+  min-block-size: var(--spacing-10);
+  padding-inline: var(--spacing-3);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.add-button:hover {
+  background: var(--action-hover);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-1);
+  padding: 0 var(--spacing-6) var(--spacing-3);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  min-block-size: var(--spacing-8);
+  padding-inline: var(--spacing-2);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.filters button:hover {
+  background: var(--field);
+}
+
+.filters button[aria-pressed='true'] {
+  background: var(--progress-surface);
+  color: var(--color-accent);
+}
+
+.filter-count {
+  min-inline-size: 1ch;
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.task-list {
+  padding: 0 var(--spacing-6) var(--spacing-2);
+  margin: 0;
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding-block: var(--spacing-2);
+}
+
+.task + .task {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.task-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-block-size: var(--spacing-9);
+  min-inline-size: 0;
+  cursor: pointer;
+}
+
+.check-wrap {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--spacing-5);
+  block-size: var(--spacing-5);
+}
+
+.check-wrap input {
+  appearance: none;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-inner);
+  background: var(--sheet);
+  cursor: pointer;
+}
+
+.check-wrap input:checked {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.check-wrap svg {
+  position: absolute;
+  pointer-events: none;
+  color: var(--color-on-accent);
+  visibility: hidden;
+}
+
+.check-wrap input:checked + svg {
+  visibility: visible;
+}
+
+.task-title {
+  padding-block: var(--spacing-1);
+  overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.task-label:has(input:checked) .task-title {
+  color: var(--color-text-secondary);
+  text-decoration: line-through;
+}
+
+.sheet .delete-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--spacing-9);
+  block-size: var(--spacing-9);
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.sheet .delete-button:hover {
+  background: var(--delete-hover);
+  color: var(--delete-text);
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-block-size: 14rem;
+  padding: var(--spacing-6);
+  text-align: center;
+}
+
+.empty-mark {
+  inline-size: var(--spacing-11);
+  block-size: var(--spacing-11);
+  margin-block-end: var(--spacing-3);
+  border-radius: var(--radius-container);
+  background: var(--progress-surface);
+  color: var(--color-accent);
+}
+
+.empty p {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.empty small {
+  margin-block-start: var(--spacing-1);
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 46rem) {
+  .frame {
+    inline-size: calc(100% - var(--spacing-4) * 2);
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-5);
+    padding-block: var(--spacing-7);
+  }
+
+  .overview h1 {
+    max-inline-size: none;
+    margin-block-end: var(--spacing-4);
+    font-size: clamp(2.375rem, 8.6vw, 3.5rem);
+    letter-spacing: -0.065em;
+  }
+
+  .completion {
+    max-inline-size: none;
+    padding: var(--spacing-2) var(--spacing-3) var(--spacing-3);
+  }
+
+  .completion progress {
+    margin-block-start: var(--spacing-2);
+  }
+
+  .entry {
+    padding: var(--spacing-4) var(--spacing-3) var(--spacing-3);
+  }
+
+  .filters,
+  .task-list {
+    padding-inline: var(--spacing-3);
+  }
+
+  .empty {
+    min-block-size: 11rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .entry-controls {
+    flex-direction: column;
+  }
+}
