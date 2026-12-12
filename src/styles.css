@@ -1,6 +1,13 @@
+:root {
+  color-scheme: dark;
+}
+
 .astryx-layout {
+  --ease-arrive: cubic-bezier(0.18, 0.78, 0.24, 1);
   min-block-size: 100svh;
-  background: var(--color-background-body);
+  background:
+    radial-gradient(ellipse at 63% 0%, var(--canvas-glow), transparent 68%),
+    var(--color-background-body);
   color: var(--color-text-primary);
   font-family: var(--font-family-body);
 }
@@ -17,6 +24,7 @@
   gap: var(--spacing-3);
   padding-block: var(--spacing-5);
   border-block-end: 1px solid var(--color-border);
+  animation: arrive 470ms var(--ease-arrive) both;
 }
 
 .brand,
@@ -48,6 +56,10 @@
   color: var(--color-on-accent);
 }
 
+.brand-mark svg {
+  animation: check-pop 540ms 100ms var(--ease-arrive) both;
+}
+
 .storage-status {
   color: var(--color-text-secondary);
   font-size: 0.8125rem;
@@ -75,12 +87,24 @@
   letter-spacing: -0.06em;
 }
 
+.overview h1 span {
+  display: inline-block;
+  animation: headline-in 680ms 70ms var(--ease-arrive) both;
+}
+
+.overview h1 span + span {
+  color: var(--color-text-secondary);
+  animation-delay: 150ms;
+}
+
 .completion {
   max-inline-size: 20rem;
   padding: var(--spacing-4) var(--spacing-5);
   border-radius: var(--radius-container);
+  border: 1px solid var(--color-border);
   background: var(--progress-surface);
   color: var(--color-accent);
+  animation: arrive 570ms 220ms var(--ease-arrive) both;
 }
 
 .completion-header {
@@ -110,42 +134,82 @@
   font-size: 0.8125rem;
   font-weight: 650;
   letter-spacing: normal;
+  color: var(--color-text-secondary);
 }
 
-.completion progress {
+.number-slot {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1ch;
+  overflow: clip;
+  vertical-align: baseline;
+}
+
+.progress-track {
   display: block;
-  appearance: none;
   inline-size: 100%;
-  block-size: var(--spacing-1-5);
+  block-size: var(--spacing-2);
   margin-block-start: var(--spacing-3);
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-full);
   background: var(--progress-track);
-  color: var(--color-accent);
 }
 
-.completion progress::-webkit-progress-bar {
-  background: var(--progress-track);
-}
-
-.completion progress::-webkit-progress-value {
+.progress-fill {
+  display: block;
+  block-size: 100%;
+  overflow: hidden;
   border-radius: var(--radius-full);
   background: var(--color-accent);
+  transition: inline-size 650ms var(--ease-arrive);
 }
 
-.completion progress::-moz-progress-bar {
-  border-radius: var(--radius-full);
-  background: var(--color-accent);
+.progress-sweep {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: linear-gradient(90deg, transparent, var(--action-hover), transparent);
+  animation: progress-sweep 760ms var(--ease-arrive) both;
 }
 
 .sheet {
+  position: relative;
+  isolation: isolate;
   min-inline-size: 0;
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-page);
   background: var(--sheet);
   box-shadow: var(--quiet-shadow);
+  animation: panel-in 650ms 85ms var(--ease-arrive) both;
+  transition: border-color 240ms ease, box-shadow 360ms ease;
+}
+
+.sheet:focus-within {
+  border-color: color-mix(in srgb, var(--color-accent) 33%, var(--color-border));
+}
+
+.sheet::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--pointer-x, 50%) var(--pointer-y, 0%),
+    color-mix(in srgb, var(--color-accent) 8%, transparent),
+    transparent 16rem
+  );
+  opacity: 0;
+  transition: opacity 460ms ease;
+  pointer-events: none;
+  content: '';
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sheet:hover::before {
+    opacity: 1;
+  }
 }
 
 .entry {
@@ -164,16 +228,47 @@
   gap: var(--spacing-2);
 }
 
-.entry input {
+.entry-field {
+  position: relative;
+  display: grid;
   flex: 1;
   min-inline-size: 0;
-  min-block-size: var(--spacing-10);
+  border-radius: var(--radius-element);
+}
+
+.entry input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--spacing-12);
   padding-inline: var(--spacing-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-element);
   background: var(--field);
   color: var(--color-text-primary);
+  caret-color: var(--color-accent);
   font: inherit;
+  transition: border-color 220ms ease, box-shadow 330ms ease, background 220ms ease;
+}
+
+.entry input:focus {
+  border-color: var(--line-strong);
+  background: var(--color-background-body);
+  box-shadow: 0 0 0 var(--spacing-1) color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+
+.entry input:user-invalid {
+  border-color: var(--delete-text);
+}
+
+.field-pulse {
+  position: absolute;
+  inset-inline: var(--spacing-3);
+  inset-block-end: 0;
+  block-size: 1px;
+  background: var(--color-accent);
+  box-shadow: 0 0 var(--spacing-2) var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .entry input::placeholder {
@@ -196,21 +291,48 @@
 }
 
 .sheet .add-button {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-1-5);
-  min-block-size: var(--spacing-10);
+  min-block-size: var(--spacing-12);
   padding-inline: var(--spacing-3);
+  overflow: hidden;
   background: var(--color-accent);
   color: var(--color-on-accent);
   font-size: 0.9375rem;
   font-weight: 800;
   white-space: nowrap;
+  transition: background 250ms ease, box-shadow 280ms ease;
 }
 
 .add-button:hover {
   background: var(--action-hover);
+  box-shadow: 0 0 var(--spacing-6) color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+.add-button::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateX(-120%);
+  background: linear-gradient(110deg, transparent 32%, rgb(255 255 255 / 54%), transparent 68%);
+  pointer-events: none;
+  content: '';
+}
+
+.add-button:is(:hover, :focus-visible)::before {
+  animation: progress-sweep 700ms var(--ease-arrive) both;
+}
+
+.add-button svg {
+  transition: rotate 400ms var(--ease-arrive);
+}
+
+.add-button:is(:hover, :focus-visible) svg {
+  rotate: 90deg;
 }
 
 .filters {
@@ -222,25 +344,37 @@
 }
 
 .filters button {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-1);
-  min-block-size: var(--spacing-8);
+  min-block-size: var(--spacing-9);
   padding-inline: var(--spacing-2);
   background: transparent;
   color: var(--color-text-secondary);
   font-size: 0.875rem;
   font-weight: 750;
   white-space: nowrap;
+  transition: color 220ms ease, background 220ms ease;
 }
 
-.filters button:hover {
+.filters button[aria-pressed='false']:hover {
   background: var(--field);
 }
 
 .filters button[aria-pressed='true'] {
-  background: var(--progress-surface);
   color: var(--color-accent);
+}
+
+.filter-indicator {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--progress-surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 20%, var(--color-border));
+  pointer-events: none;
 }
 
 .filter-count {
@@ -250,17 +384,64 @@
   font-variant-numeric: tabular-nums;
 }
 
+.list-content,
+.task-list {
+  position: relative;
+}
+
 .task-list {
   padding: 0 var(--spacing-6) var(--spacing-2);
   margin: 0;
   list-style: none;
 }
 
+.task-list[data-empty] {
+  padding-block-end: 0;
+}
+
 .task {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: var(--spacing-2);
   padding-block: var(--spacing-2);
+}
+
+.task::before {
+  position: absolute;
+  z-index: -1;
+  inset: var(--spacing-1) calc(var(--spacing-1) * -1);
+  border-radius: var(--radius-element);
+  background: color-mix(in srgb, var(--color-accent) 5%, transparent);
+  opacity: 0;
+  transition: opacity 230ms ease;
+  pointer-events: none;
+  content: '';
+}
+
+.task:is(:hover, :focus-within)::before,
+.task[data-deleting]::before {
+  opacity: 1;
+}
+
+.task[data-deleting]::before {
+  background: var(--delete-hover);
+}
+
+.task::after {
+  position: absolute;
+  z-index: -1;
+  inset: var(--spacing-1) calc(var(--spacing-1) * -1);
+  border-radius: var(--radius-element);
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 13%), transparent);
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+
+.task:has(input:checked):not([data-deleting])::after {
+  animation: row-sweep 630ms var(--ease-arrive) both;
 }
 
 .task + .task {
@@ -295,6 +476,16 @@
   border-radius: var(--radius-inner);
   background: var(--sheet);
   cursor: pointer;
+  transition: scale 260ms var(--ease-arrive), border-color 180ms ease, background 220ms ease;
+}
+
+.task-label:hover .check-wrap input {
+  scale: 1.12;
+  border-color: var(--color-accent);
+}
+
+.task-label:active .check-wrap input {
+  scale: 0.82;
 }
 
 .check-wrap input:checked {
@@ -306,11 +497,48 @@
   position: absolute;
   pointer-events: none;
   color: var(--color-on-accent);
-  visibility: hidden;
+  opacity: 0;
 }
 
 .check-wrap input:checked + svg {
-  visibility: visible;
+  opacity: 1;
+  animation: check-pop 460ms var(--ease-arrive) both;
+}
+
+.check-wrap svg path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 220ms ease;
+}
+
+.check-wrap input:checked + svg path {
+  stroke-dashoffset: 0;
+}
+
+.check-burst {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-inner);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.check-wrap input:checked ~ .check-burst {
+  animation: check-wave 560ms var(--ease-arrive) both;
+}
+
+.check-burst::before,
+.check-burst::after {
+  position: absolute;
+  inset: 45%;
+  border-radius: var(--radius-full);
+  box-shadow: -8px -8px var(--color-accent), 8px 8px var(--color-accent);
+  content: '';
+}
+
+.check-burst::after {
+  rotate: 90deg;
 }
 
 .task-title {
@@ -319,11 +547,14 @@
   font-size: 0.9375rem;
   font-weight: 650;
   line-height: 1.5;
+  text-decoration: line-through transparent;
+  transition: color 250ms ease, text-decoration-color 350ms ease, translate 320ms var(--ease-arrive);
 }
 
 .task-label:has(input:checked) .task-title {
   color: var(--color-text-secondary);
-  text-decoration: line-through;
+  text-decoration-color: var(--color-text-secondary);
+  translate: var(--spacing-1);
 }
 
 .sheet .delete-button {
@@ -334,11 +565,20 @@
   block-size: var(--spacing-9);
   background: transparent;
   color: var(--color-text-secondary);
+  transition: background 220ms ease, color 220ms ease;
 }
 
 .sheet .delete-button:hover {
   background: var(--delete-hover);
   color: var(--delete-text);
+}
+
+.delete-button svg {
+  transition: rotate 300ms var(--ease-arrive);
+}
+
+.delete-button:is(:hover, :focus-visible) svg {
+  rotate: -13deg;
 }
 
 .empty {
@@ -357,6 +597,7 @@
   border-radius: var(--radius-container);
   background: var(--progress-surface);
   color: var(--color-accent);
+  animation: empty-mark-in 600ms var(--ease-arrive) both;
 }
 
 .empty p {
@@ -370,6 +611,49 @@
   margin-block-start: var(--spacing-1);
   color: var(--color-text-secondary);
   font-size: 0.875rem;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes headline-in {
+  from { opacity: 0; transform: translateY(45%) rotate(-5deg); clip-path: inset(0 -10% 100%); }
+  to { opacity: 1; transform: none; clip-path: inset(-16% -10% -18%); }
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes check-pop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-23deg); }
+  62% { opacity: 1; transform: scale(1.23) rotate(6deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes check-wave {
+  from { opacity: 0.8; transform: scale(0.8); }
+  to { opacity: 0; transform: scale(3.1) rotate(15deg); }
+}
+
+@keyframes row-sweep {
+  from { opacity: 0.95; clip-path: inset(0 100% 0 0 round var(--radius-element)); }
+  55% { opacity: 1; clip-path: inset(0 round var(--radius-element)); }
+  to { opacity: 0; }
+}
+
+@keyframes progress-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+
+@keyframes empty-mark-in {
+  0% { transform: scale(0.7) rotate(-18deg); }
+  66% { transform: scale(1.09) rotate(4deg); }
+  100% { transform: none; }
 }
 
 @media (max-width: 46rem) {
@@ -395,7 +679,7 @@
     padding: var(--spacing-2) var(--spacing-3) var(--spacing-3);
   }
 
-  .completion progress {
+  .progress-track {
     margin-block-start: var(--spacing-2);
   }
 
@@ -416,5 +700,19 @@
 @media (max-width: 23rem) {
   .entry-controls {
     flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astryx-layout *,
+  .astryx-layout *::before,
+  .astryx-layout *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sheet::before,
+  .check-burst {
+    display: none;
   }
 }

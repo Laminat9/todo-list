@@ -1,10 +1,10 @@
 import { defineTheme } from '@astryxdesign/core/theme';
 
-const accent = '#435e48';
+const accent = '#f6f6f6';
 
 export const theme = defineTheme({
   name: 'poriadok',
-  color: { accent, neutralStyle: 'warm' },
+  color: { accent, neutralStyle: 'neutral' },
   typography: {
     body: { family: 'Manrope Variable', fallbacks: 'system-ui, sans-serif' },
     heading: { family: 'Manrope Variable', fallbacks: 'system-ui, sans-serif' },
@@ -12,24 +12,25 @@ export const theme = defineTheme({
   radius: { base: 6, multiplier: 1 },
   tokens: {
     '--color-accent': accent,
-    '--color-on-accent': '#fffdf7',
-    '--color-background-body': '#f6f5ef',
-    '--color-text-primary': '#242b25',
-    '--color-text-secondary': '#576156',
-    '--color-border': '#dedfd4',
+    '--color-on-accent': '#121212',
+    '--color-background-body': '#101010',
+    '--color-text-primary': '#f4f4f4',
+    '--color-text-secondary': '#ababab',
+    '--color-border': '#383838',
     '--radius-page': '1.75rem',
   },
   localTokens: {
-    '--sheet': '#fffef9',
-    '--field': '#f8f8f2',
-    '--progress-surface': '#e8ede1',
-    '--progress-track': '#cdd8c9',
-    '--line-strong': '#888f81',
-    '--action-hover': '#304b36',
-    '--delete-hover': '#f4e8e4',
-    '--delete-text': '#873f37',
+    '--canvas-glow': '#202020',
+    '--sheet': '#1c1c1c',
+    '--field': '#141414',
+    '--progress-surface': '#282828',
+    '--progress-track': '#454545',
+    '--line-strong': '#898989',
+    '--action-hover': '#ffffff',
+    '--delete-hover': '#393939',
+    '--delete-text': '#ffffff',
     '--frame-width': '70rem',
     '--hero-size': 'clamp(3rem, 5.7vw, 5.25rem)',
-    '--quiet-shadow': '0 12px 36px rgb(46 57 42 / 5%)',
+    '--quiet-shadow': '0 18px 56px rgb(0 0 0 / 24%)',
   },
 });
